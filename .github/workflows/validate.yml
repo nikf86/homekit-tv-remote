@@ -23,3 +23,12 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
+
+  lint:
+    name: Ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/ruff-action@v3
+        with:
+          args: check --select F,E,W,I,B,UP,SIM,RUF --ignore E501,RUF001,RUF002,RUF003 custom_components verify.py
