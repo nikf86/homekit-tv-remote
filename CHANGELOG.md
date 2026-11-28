@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.1
+
+- **Configure** showed a translation error as its title. It is now titled *Configure* and opens with the TV's name.
+- **Status line:** a TV that is off now reads *The TV is off.* instead of *showing —*.
+- **README:** shows how the parts fit together, what HomeKit Device means for Homebridge users, and real Configure screenshots.
+
 ## 3.0.0
 
 A redesign around a simple setup and a Configure dialog that shows what is going on.
