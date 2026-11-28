@@ -2,133 +2,177 @@
   "config": {
     "step": {
       "user": {
-        "title": "HomeKit TV Remote",
-        "description": "Select the TV you paired through the HomeKit Device integration.",
+        "title": "Which TV?",
+        "description": "TVs paired with Home Assistant through **HomeKit Device**, with what they show right now.",
         "data": {
-          "media_player_entity_id": "Paired TV",
-          "tv_name": "Name"
-        },
-        "data_description": {
-          "media_player_entity_id": "Only TVs paired through HomeKit Device are listed.",
-          "tv_name": "Sets both entity IDs. Sony TV gives remote.sony_tv and media_player.sony_tv."
+          "media_player_entity_id": "TV"
         }
+      },
+      "name": {
+        "title": "Name it",
+        "description": "The name is also the entity ID: **Sony TV** gives `media_player.sony_tv` and `remote.sony_tv`.",
+        "data": {
+          "tv_name": "Name"
+        }
+      },
+      "inputs": {
+        "title": "Your inputs",
+        "description": "Tick the inputs you use. They become the TV's input list in Home Assistant and Apple Home, and ⓘ on the iOS remote steps through them. Apps and other devices can be added later.",
+        "data": {
+          "sources": "TV inputs"
+        }
+      },
+      "apple_home": {
+        "title": "Almost done",
+        "description": "Almost done. Two things to know:\n\n**Apple Home.** After setup, open **Configure → Apple Home → Add to Apple Home**. It puts **{entity}** in its own HomeKit Bridge, which gives you the remote in Control Center. Then, in the Home app: **+ → Add Accessory**, and scan the code from Home Assistant's notifications.\n\n**Duplicates.** The TV's own HomeKit Device entities are hidden so the TV doesn't appear twice. Deleting this integration shows them again."
       }
     },
     "abort": {
-      "no_homekit_tv": "No paired TV found. Pair it through HomeKit Device first.",
+      "no_homekit_tv": "No TV found. Pair the TV with Home Assistant through the HomeKit Device integration first.",
       "already_configured": "This TV is already set up."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "HomeKit TV Remote",
-        "description": "Changes apply immediately. Press Reload HomeKit Bridge on the device page when you are done.",
+        "title": "{tv}",
+        "description": "The TV is **{power}**, showing **{on_screen}**.\n**{count}** inputs · Apple Home: **{apple}**",
         "menu_options": {
-          "tv_inputs": "TV inputs",
-          "shortcut": "Add a shortcut",
-          "manage": "Manage saved inputs"
+          "inputs": "Inputs",
+          "test": "Test",
+          "apple_home": "Apple Home",
+          "advanced": "Advanced"
         },
         "menu_option_descriptions": {
-          "tv_inputs": "Choose which of the TV's inputs to expose.",
-          "shortcut": "Add an app or another integration's command.",
-          "manage": "Rename, reorder, remove."
+          "inputs": "Add, edit, order and remove what ⓘ steps through.",
+          "test": "Run any input and see what the TV did.",
+          "apple_home": "Check the remote in Control Center and send it your inputs.",
+          "advanced": "What the ⓘ button does."
         }
       },
-      "tv_inputs": {
-        "title": "TV inputs",
-        "description": "Ticked inputs appear in Apple Home, in the source list, and in the ⓘ cycle.",
-        "data": {
-          "sources": "Inputs to show",
-          "test_input": "Test"
+      "inputs": {
+        "title": "Inputs",
+        "description": "In ⓘ order:\n\n{list}",
+        "menu_options": {
+          "add_tv_inputs": "TV inputs",
+          "add_app": "Add an app or command",
+          "edit": "Edit",
+          "move": "Change the order",
+          "remove": "Remove",
+          "init": "Back"
         },
-        "data_description": {
-          "sources": "Read from the TV. Nothing to type.",
-          "test_input": "Switches the TV to it now, without saving. Leave empty to save your selection."
+        "menu_option_descriptions": {
+          "add_tv_inputs": "Tick the TV's own inputs: HDMI, the tuner, devices on HDMI.",
+          "add_app": "Open an app or send a command through another device, like an Apple TV."
         }
       },
-      "shortcut": {
-        "title": "Add a shortcut",
-        "description": "An input that drives another integration: an Apple TV app, a vendor remote command.",
+      "add_tv_inputs": {
+        "title": "TV inputs",
+        "description": "Ticked inputs are in your list, unticked ones are not. The names come from the TV.",
+        "data": {
+          "sources": "TV inputs"
+        }
+      },
+      "add_app": {
+        "title": "Add an app or command",
+        "description": "Step 1 of 2: what it is called and which device does it.",
         "data": {
           "name": "Name",
-          "target": "Target entity",
-          "action": "What to send",
-          "tv_source": "Switch TV input first",
-          "test": "Test"
+          "target": "Device",
+          "source": "Switch the TV first to"
         },
         "data_description": {
-          "name": "Shown in Apple Home and in the source list.",
-          "target": "The media player or remote that carries it out.",
-          "action": "App name for a media player, command name for a remote. select_source or play_media is chosen automatically.",
-          "tv_source": "Optional. Changes the TV's input before running the action.",
-          "test": "Sends it now without saving. Untick to save."
+          "name": "How it appears in Home Assistant and Apple Home.",
+          "target": "A media player opens apps, a remote sends commands.",
+          "source": "The input that device is on, so the TV shows it."
         }
       },
-      "manage": {
-        "title": "Manage saved inputs",
-        "description": "Listed in cycle order.",
-        "menu_options": {
-          "rename": "Rename",
-          "reorder": "Reorder",
-          "remove": "Remove"
-        },
-        "menu_option_descriptions": {
-          "rename": "Change the label. Behaviour and position stay.",
-          "reorder": "Move one input through the cycle.",
-          "remove": "Delete inputs."
-        }
-      },
-      "rename": {
-        "title": "Rename",
-        "description": "Changes the label only. The form reopens so you can rename several.",
+      "add_app_action": {
+        "title": "Add an app or command",
+        "description": "Step 2 of 2: what **{target}** should open or send.",
         "data": {
-          "target_input": "Input",
-          "new_name": "New name"
+          "action": "App or command"
         },
         "data_description": {
-          "target_input": "Numbered in cycle order."
+          "action": "Pick from the device's list, or type a command name."
         }
       },
-      "reorder": {
-        "title": "Reorder",
-        "description": "The order the ⓘ button and Next input step through. The list renumbers after each move.",
+      "edit": {
+        "title": "Edit",
         "data": {
-          "target_input": "Input",
-          "direction": "Move"
+          "input": "Input"
+        }
+      },
+      "edit_input": {
+        "title": "Edit",
+        "data": {
+          "name": "Name",
+          "target": "Device",
+          "action": "App or command",
+          "source": "Switch the TV first to"
+        }
+      },
+      "edit_tv_input": {
+        "title": "Edit",
+        "data": {
+          "name": "Name",
+          "source": "TV input"
+        }
+      },
+      "move": {
+        "title": "Change the order",
+        "description": "{list}",
+        "data": {
+          "input": "Input",
+          "position": "New position"
         }
       },
       "remove": {
         "title": "Remove",
-        "description": "Nothing is ticked by default.",
         "data": {
-          "remove": "Delete these"
+          "inputs": "Remove these"
+        }
+      },
+      "test": {
+        "title": "Test",
+        "description": "{result}",
+        "data": {
+          "input": "Input"
+        }
+      },
+      "apple_home": {
+        "title": "Apple Home",
+        "description": "{status}",
+        "menu_options": {
+          "apple_add": "Add to Apple Home",
+          "apple_update": "Update Apple Home now",
+          "init": "Back"
+        },
+        "menu_option_descriptions": {
+          "apple_add": "Creates this TV's own HomeKit Bridge in accessory mode.",
+          "apple_update": "Restarts this TV's HomeKit Bridge with your current inputs."
+        }
+      },
+      "advanced": {
+        "title": "Advanced",
+        "data": {
+          "info_button": "ⓘ on the iOS remote"
         }
       }
     },
     "error": {
-      "name_required": "Enter a name.",
-      "name_taken": "That name is already in use.",
-      "action_required": "Enter what to send.",
-      "test_sent": "Sent. Untick Test and submit to save.",
-      "test_failed": "Failed. See the log for the reason.",
-      "renamed": "Renamed.",
-      "reordered": "Moved.",
-      "name_clash": "One of those inputs has the same name as a saved shortcut. Rename the shortcut first."
+      "name_taken": "Another input already has this name."
     },
     "abort": {
-      "no_sources": "The TV reports no inputs. Switch it on and try again.",
-      "no_inputs": "Nothing configured yet.",
-      "nothing_to_reorder": "Needs at least two inputs."
+      "not_loaded": "The integration isn't running. Check that the TV is still paired, then reload it."
     }
   },
   "selector": {
-    "direction": {
+    "info_button": {
       "options": {
-        "top": "To the top",
-        "up": "Up",
-        "down": "Down",
-        "bottom": "To the bottom"
+        "cycle": "Next input on every press",
+        "double": "Next input on a double press",
+        "off": "Do nothing"
       }
     }
   }
