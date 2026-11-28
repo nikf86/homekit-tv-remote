@@ -29,10 +29,11 @@
     }
   },
   "config_flow.py": {
-    "version": "3.0.0",
+    "version": "3.0.1",
     "pending_confirmation": true,
     "history": {
-      "3.0.0": "Four-step setup; Configure with status line, Inputs (TV inputs, app or command in two steps, edit, move, remove), Test with outcome, Apple Home, Advanced."
+      "3.0.0": "Four-step setup; Configure with status line, Inputs (TV inputs, app or command in two steps, edit, move, remove), Test with outcome, Apple Home, Advanced.",
+      "3.0.1": "Configure title without a placeholder; the status line says when the TV is off."
     }
   },
   "remote.py": {

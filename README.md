@@ -19,69 +19,71 @@
 
 ## What you get
 
-- **The iOS remote in Control Center** for your TV: D-pad, select, back, play/pause, volume.
+- **The iOS remote in Control Center:** D-pad, select, back, play/pause, volume.
 - **ⓘ steps through your inputs.** Apple's remote has no input button, so ⓘ becomes one.
-- **Inputs that can be anything:** the TV's own inputs, an Apple TV app, a command for another device.
-- **Fast and local.** Commands go straight to the TV over HomeKit, the same way an iPhone sends them.
+- **Inputs can be anything:** a TV input, an app on your Apple TV, or a command for another device.
+- **Inputs that stay right** when the TV renumbers its HDMI inputs.
+- **Local and fast:** commands go straight to the TV over HomeKit.
+
+## How it fits together
+
+```
+TV ─▶ HomeKit Device ─▶ HomeKit TV Remote ─▶ HomeKit Bridge ─▶ Control Center
+      (in HA)           (this integration)   (in HA)           (iPhone, iPad)
+```
+
+The TV can come from anywhere that speaks HomeKit: built in, or a plugin in Homebridge.
+Home Assistant pairs with it through **[HomeKit Device](https://www.home-assistant.io/integrations/homekit_controller/)**.
+This integration takes that TV over, so it shows up once in Home Assistant, and sends it back out to Apple Home with your inputs.
 
 ## You need
 
 - Home Assistant 2026.3 or newer.
-- Your TV paired with Home Assistant through **[HomeKit Device](https://www.home-assistant.io/integrations/homekit_controller/)**.
+- The TV added to Home Assistant under **HomeKit Device**. It must show up there as a TV (`media_player`).
 
 ## Install
 
 **HACS:** add `https://github.com/nikf86/homekit-tv-remote` as a custom repository (type *Integration*), install, restart Home Assistant.
 
-**Manually:** copy `custom_components/homekit_tv_remote` into your `config/custom_components`, restart.
+**Manually:** copy `custom_components/homekit_tv_remote` into `config/custom_components`, restart.
 
-Updating from an older version? Just install over it. Your inputs carry over, and anything old versions left behind is cleaned up.
+**Updating:** install over the old version and restart. Inputs carry over, and anything older versions left behind is removed.
 
-## Set up (2 minutes)
+## Set up
 
 **Settings → Devices & services → Add integration → HomeKit TV Remote**
 
-1. **Pick your TV.** The list shows each TV with its room and what it is showing right now.
-2. **Name it.** `Sony TV` becomes `media_player.sony_tv` and `remote.sony_tv`.
+1. **Pick your TV.** Each TV is listed with its room and what it is showing.
+2. **Name it.** `Sony TV` gives `media_player.sony_tv` and `remote.sony_tv`.
 3. **Tick your inputs.** The names come from the TV.
-4. **Done.** Then open **Configure → Apple Home → Add to Apple Home**, and in the Home app tap **+ → Add Accessory** and scan the code from Home Assistant's notifications.
+4. **Add it to Apple Home:** **Configure → Apple Home → Add to Apple Home**. In the Home app, tap **+ → Add Accessory** and scan the code from Home Assistant's notifications.
 
-The TV's own HomeKit Device entities are hidden, so the TV doesn't appear twice. Hidden, not disabled: they keep working. Deleting this integration shows them again.
+The TV's HomeKit Device entities are now hidden, so the TV doesn't appear twice. They are hidden, not disabled, and still work. Deleting this integration shows them again.
 
 ## Configure
 
-**Settings → Devices & services → HomeKit TV Remote → Configure.** Every change applies at once.
+**Settings → Devices & services → HomeKit TV Remote → ⚙️.** Every change applies at once.
 
-The first screen tells you where things stand:
-
-> **Sony TV** · The TV is **on**, showing **Apple TV**
-> **3** inputs · Apple Home: **up to date**
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nikf86/homekit-tv-remote/main/docs/img/configure.png" width="820" alt="Configure, the input list, and Test">
+</p>
 
 | | |
 |---|---|
-| **Inputs** | Your list, in ⓘ order, with what each input does. Add TV inputs, add an app or command, edit, change the order, remove. |
-| **Test** | Pick any input. The TV switches on if needed, runs it, and the page says what happened: *✅ The TV is on Apple TV*, or *⚠️ the TV still shows PortalTV*. Nothing is saved. |
-| **Apple Home** | Whether the remote is in Control Center. *Add to Apple Home* sets it up; *Update Apple Home* sends a changed input list. |
+| **Inputs** | Your list, in ⓘ order. Add TV inputs, add an app or command, edit, reorder, remove. |
+| **Test** | Runs any input, switching the TV on first if needed, and says what the TV did. Nothing is saved. |
+| **Apple Home** | Shows whether the remote is in Control Center. *Add to Apple Home* sets it up; *Update Apple Home* sends a changed input list. |
 | **Advanced** | What ⓘ does: next input on every press, only on a double press, or nothing. |
 
-### Adding an app or command
+**Adding an app** takes two steps: name it and pick the device and the TV input it is on (for example *Netflix*, your Apple TV, *HDMI 2*), then pick the app from that device's list or type a command.
 
-Two short steps:
-
-1. **Name, device, TV input.** For example *Netflix*, your Apple TV, and the input the Apple TV is on.
-2. **App or command.** Picked from the device's own list of apps; typing a command works too.
-
-A media player opens the app (`select_source` when the app is in its list, `play_media` otherwise). A remote gets `remote.send_command`.
-
-### When an HDMI device is off
-
-A TV names an input after the device on it, like *Apple TV*. When that device is off, the TV may list the input as an empty slot instead. Your saved inputs stay in the lists, marked *not on the TV right now*, and switching to one simply waits until the TV lists it again. The integration never guesses a slot, so the TV never jumps to the wrong device.
+**When an HDMI device is off,** the TV may stop listing its input. Your saved input stays, marked *not on the TV right now*, and switching to it does nothing until the TV lists it again. The integration never guesses, so the TV never jumps to the wrong device.
 
 ## Entities
 
 | Entity | |
 |---|---|
-| `media_player.<name>` | The TV as Apple Home sees it. Your inputs are its sources. |
+| `media_player.<name>` | The TV. Your inputs are its sources. This is what Apple Home gets. |
 | `remote.<name>` | Every command, for automations. |
 | **Next input** | Same as ⓘ. |
 | **Update Apple Home** | Same as in Configure. |
@@ -90,35 +92,25 @@ A TV names an input after the device on it, like *Apple TV*. When that device is
 ## Commands
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nikf86/homekit-tv-remote/main/docs/img/hap_remote.png" width="520" alt="Commands">
+  <img src="https://raw.githubusercontent.com/nikf86/homekit-tv-remote/main/docs/img/hap_remote.png" width="520" alt="Every command, on the remote">
 </p>
 
-`remote.send_command` accepts names or numbers:
-
-| Command | Does |
-|---|---|
-| `up` `down` `left` `right` `select` | D-pad |
-| `back` `exit` `home` `settings` `info` | Navigation (`home`, `settings` work on Sony) |
-| `play_pause` `rewind` `fast_forward` `next_track` `previous_track` | Playback |
-| `volume_up` `volume_down` `mute` `mute_on` `mute_off` | Sound |
-| `input:Apple TV` | Switch input by name |
-
-Power is `remote.turn_on` / `remote.turn_off`. A list of commands is sent in order; `delay_secs` sets the pause between them.
+`remote.send_command` takes the names or numbers above, and `input:<name>` to switch input. A list is sent in order, with `delay_secs` between commands:
 
 ```yaml
-- action: remote.send_command
-  target: { entity_id: remote.sony_tv }
-  data:
-    command: ["home", "down", "down", "select"]
-    delay_secs: 0.3
+action: remote.send_command
+target: { entity_id: remote.sony_tv }
+data:
+  command: [home, down, down, select]
+  delay_secs: 0.3
 ```
 
 ## Troubleshooting
 
 - **No remote in Control Center:** Configure → Apple Home says what is missing.
 - **Apple Home shows old inputs:** Configure → Apple Home → Update Apple Home, then close the Home app fully and reopen it.
-- **An input does nothing:** run it under Configure → Test, which says why.
-- **More detail:** turn on *Debug send*; every command shows in the log, tagged `[HOMEKIT_TV_SEND]`.
+- **An input does nothing:** run it in Configure → Test, which says why.
+- **More detail:** turn on *Debug send*. Every command is logged, tagged `[HOMEKIT_TV_SEND]`.
 
 <p align="center">
   <a href="https://www.paypal.com/donate?business=nikfam86%40gmail.com&item_name=HomeKit+TV+Remote"><img src="https://img.shields.io/badge/Donate-PayPal-0070ba?logo=paypal&logoColor=white" alt="Donate"></a>

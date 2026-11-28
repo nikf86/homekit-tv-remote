@@ -352,7 +352,10 @@ class HomeKitTVOptionsFlow(OptionsFlow):
         power = "off" if hk is None or hk.state in ("off", "standby") else "on"
         if hk is None or hk.state in ("unavailable", "unknown"):
             power = "not reachable"
-        on_screen = self._on_screen() or "—"
+        on_screen = self._on_screen()
+        screen = f"The TV is **{power}**" + (
+            f", showing **{on_screen}**." if power == "on" and on_screen else "."
+        )
         status = bridge_status(self.hass, self._media_entity_id)
         apple = {
             EXPOSED: "up to date"
@@ -365,8 +368,7 @@ class HomeKitTVOptionsFlow(OptionsFlow):
             menu_options=["inputs", "test", "apple_home", "advanced"],
             description_placeholders={
                 "tv": self.config_entry.data.get(CONF_TV_NAME, self.config_entry.title),
-                "power": power,
-                "on_screen": on_screen,
+                "screen": screen,
                 "count": str(len(self._inputs)),
                 "apple": apple,
             },

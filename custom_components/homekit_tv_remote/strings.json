@@ -35,8 +35,8 @@
   "options": {
     "step": {
       "init": {
-        "title": "{tv}",
-        "description": "The TV is **{power}**, showing **{on_screen}**.\n**{count}** inputs · Apple Home: **{apple}**",
+        "title": "Configure",
+        "description": "**{tv}** · {screen}\n**{count}** inputs · Apple Home: **{apple}**",
         "menu_options": {
           "inputs": "Inputs",
           "test": "Test",
